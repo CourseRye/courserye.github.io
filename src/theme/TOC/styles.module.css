@@ -1,9 +1,9 @@
 /* 与主题自带的目录容器一致：吸顶、超高时内部滚动 */
 .tableOfContents {
-  max-height: calc(100vh - (var(--ifm-navbar-height) + 2rem));
+  max-height: calc(100vh - (var(--ifm-navbar-height) + 32px));
   overflow-y: auto;
   position: sticky;
-  top: calc(var(--ifm-navbar-height) + 1rem);
+  top: calc(var(--ifm-navbar-height) + 16px);
 }
 
 @media (max-width: 996px) {

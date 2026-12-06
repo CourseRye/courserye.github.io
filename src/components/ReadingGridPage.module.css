@@ -1,17 +1,17 @@
 /* 字号定为正文 15px，标题的 em 才和文章页一致 */
-.main { font-size: var(--text-size); padding-top: var(--gap); padding-bottom: 3rem; }
+.main { font-size: var(--text-size); padding-top: var(--gap); padding-bottom: 48px; }
 
 .yearSection { padding-bottom: calc(var(--gap) * 2); }
 .yearSection:last-of-type { padding-bottom: 0; }
 
 /* 年份：标题二样式 */
 .year {
-  font-size: 1.6em;
+  font-size: var(--fs-xl);
   font-weight: 500;
-  line-height: var(--heading-lh);
+  line-height: var(--lh-xl);
   color: var(--text);
   margin: 0 0 var(--gap);
-  padding: 0.66em 0 0.27em;
+  padding: 16px 0 4px;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   white-space: pre;
@@ -19,15 +19,15 @@
 }
 .count { color: var(--text-2); }
 
-/* 720 宽的内容列里一行四本 */
+/* 720 宽的内容列里一行四本：每本 162 宽，正好占 12 列栅格中的 3 列 */
 .grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  row-gap: calc(var(--gap) * 1.5);
+  column-gap: var(--grid-gap);
+  row-gap: 40px;
 }
 
 .card { position: relative; min-width: 0; }
@@ -40,7 +40,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: 1px 3px 3px 1px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 var(--hairline) rgba(0, 0, 0, 0.12);
   transform: translateZ(0);
 }
 .cover::after {
@@ -71,13 +71,13 @@
 /* hover：整本书抬起 4px，投影拉长变柔 */
 .cardLink:hover .cover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.22), 0 4px 8px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.22), 0 4px 8px rgba(0, 0, 0, 0.06), 0 0 0 var(--hairline) rgba(0, 0, 0, 0.12);
 }
 
 .title {
-  margin-top: 0.6em;
+  margin-top: 8px;
   font-size: var(--text-size);
-  line-height: var(--text-lh);
+  line-height: 24px;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
@@ -85,16 +85,17 @@
 }
 .cardLink:hover .title { color: var(--accent); }
 
-.rating { margin-top: 0.15em; line-height: 1; }
+.rating { margin-top: 4px; line-height: 0; }
 
-.more { display: flex; justify-content: center; padding: calc(var(--gap) * 1.5) 0 0; }
+.more { display: flex; justify-content: center; padding: 40px 0 0; }
 .more button {
   background: none;
-  border: 1px solid var(--stroke);
+  border: var(--hairline) solid var(--stroke);
   color: var(--text-2);
-  padding: 0.5rem 1.25rem;
+  padding: 8px 20px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: var(--fs-s);
+  line-height: var(--lh-s);
   cursor: pointer;
 }
 .more button:hover { color: var(--accent); border-color: var(--accent); }

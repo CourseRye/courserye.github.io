@@ -1,27 +1,28 @@
 /* 字号定为正文 15px，标题的 em 才和文章页一致 */
-.main { font-size: var(--text-size); padding-top: var(--gap); padding-bottom: 3rem; }
+.main { font-size: var(--text-size); padding-top: var(--gap); padding-bottom: 48px; }
 
 .list { list-style: none; margin: 0; padding: 0; }
 
 /* 条目之间留两个空行，不画分割线，与首页一致 */
 .item {
   margin: 0 0 calc(var(--gap) * 2);
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 80px;
   display: flow-root; /* 让内层卡片的负外边距不和条目间距合并 */
 }
 .item:last-child { margin-bottom: 0; }
 
-/* hover 时整条（正文加日期）显示淡灰圆角底色，向四周外扩 16px，文字位置不动；过渡在 motion.css 里 */
+/* hover 时整条（正文加日期）显示淡灰圆角底色，向四周外扩 16px，文字位置不动；过渡在 motion.css 里
+   圆角 12 小于内边距 16，按同心规则内部图片应为直角（12 − 16 < 0），正文图片本就不带圆角 */
 .card {
   display: block;
   margin: -16px;
   padding: 16px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .item:hover .card { background-color: #f9f9f8; }
 
-/* 正文样式由全局的 .prose 提供，正文与日期之间留半个空行，让日期紧贴自己的正文 */
-.body { margin-bottom: calc(var(--gap) / 2); }
+/* 正文样式由全局的 .prose 提供，正文与日期之间留 12px，让日期紧贴自己的正文 */
+.body { margin-bottom: 12px; }
 .body :global(p:last-child) { margin-bottom: 0; }
 
 /* 日期在正文下方：与首页的日期行一致，正文字号，次要文字色；hover 变主色 */
@@ -39,14 +40,15 @@
 .item:target .card,
 .targeted .card { background-color: #f9f9f8; }
 
-.more { display: flex; justify-content: center; padding: calc(var(--gap) * 1.5) 0 0; }
+.more { display: flex; justify-content: center; padding: 40px 0 0; }
 .more button {
   background: none;
-  border: 1px solid var(--stroke);
+  border: var(--hairline) solid var(--stroke);
   color: var(--text-2);
-  padding: 0.5rem 1.25rem;
+  padding: 8px 20px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: var(--fs-s);
+  line-height: var(--lh-s);
   cursor: pointer;
 }
 .more button:hover { color: var(--accent); border-color: var(--accent); }

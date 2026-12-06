@@ -49,6 +49,16 @@ button,
 /* 导航栏阴影淡入淡出 */
 .navbar { transition: box-shadow var(--m-base) ease; }
 
+/* 文章页：完整导航栏与精简栏交叉淡入，下滑 8px；进度条跟着导航栏上下移动 */
+html.docs-doc-page .navbar,
+.article-bar {
+  transition:
+    opacity var(--m-base) var(--m-ease),
+    transform var(--m-base) var(--m-ease),
+    visibility var(--m-base);
+}
+.reading-progress { transition: transform var(--m-base) var(--m-ease); }
+
 /* 页脚图标：变色并轻微上浮 */
 .footer-icon { transition: color var(--m-fast) ease, transform var(--m-fast) ease; }
 .footer-icon:hover { transform: translateY(-1px); }

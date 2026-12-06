@@ -1,5 +1,5 @@
 /* 字号定为正文 15px，标题的 em 才和文章页一致 */
-.main { font-size: var(--text-size); padding-top: var(--gap); padding-bottom: 3rem; }
+.main { font-size: var(--text-size); padding-top: var(--gap); padding-bottom: 48px; }
 
 .list { list-style: none; margin: 0; padding: 0; }
 
@@ -7,13 +7,13 @@
 .item { padding: 0 0 calc(var(--gap) * 2); }
 .item:last-child { padding-bottom: 0; }
 
-/* 文章标题：标题二样式 */
+/* 文章标题：与文章页标题同为 24px */
 .title {
-  font-size: 1.6em;
+  font-size: var(--fs-xl);
   font-weight: 500;
-  line-height: var(--heading-lh);
+  line-height: var(--lh-xl);
   margin: 0 0 var(--gap);
-  padding: 0.66em 0 0.27em;
+  padding: 16px 0 4px;
   letter-spacing: 0;
 }
 .title a { color: var(--text); text-decoration: none; }
