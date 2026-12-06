@@ -52,10 +52,13 @@ export default function PostListPage({ data }) {
         <ul className={styles.list}>
           {posts.map((post) => (
             <li key={post.url} className={styles.item}>
-              <h2 className={styles.title}>
-                <PostLink to={post.url}>{post.title}</PostLink>
-              </h2>
-              {post.excerpt && <p className={styles.excerpt}>{post.excerpt}</p>}
+              {/* 标题和简介是同一块点击区：标题链接的 ::after 铺满这一块，键盘 Tab 只停一次，读屏只读标题 */}
+              <div className={styles.entry}>
+                <h2 className={styles.title}>
+                  <PostLink to={post.url}>{post.title}</PostLink>
+                </h2>
+                {post.excerpt && <p className={styles.excerpt}>{post.excerpt}</p>}
+              </div>
               <p className={styles.meta}>
                 <time dateTime={post.date}>{post.date}</time>
                 <span className={styles.sep}>{'\t'}</span>

@@ -16,7 +16,11 @@
   padding: 16px 0 4px;
   letter-spacing: 0;
 }
+/* 标题 + 简介整块可点：标题链接的 ::after 盖住整块，鼠标在简介上也算 hover 标题，标题变红、简介保持原色
+   日期那一行不在块内（分类名是另一个链接） */
+.entry { position: relative; }
 .title a { color: var(--text); text-decoration: none; }
+.title a::after { content: ''; position: absolute; inset: 0; }
 .title a:hover { color: var(--accent); text-decoration: none; }
 
 /* 简介：正文样式，固定两行高，多出的裁掉；段落之间的制表符宽 4 个空格 */
