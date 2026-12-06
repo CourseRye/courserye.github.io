@@ -526,8 +526,15 @@ html.docs-wrapper .theme-doc-sidebar-container { --doc-sidebar-width: 260px; }
 
 /* ---------- 5.5 文章页：随滚动切换的导航栏、无页脚、封面居中、上下渐隐、回顶按钮 ---------- */
 html.docs-doc-page {
-  --fade: 88px;                 /* 上下渐隐区高度，比导航栏高 16px，多出的部分就是导航栏下沿的柔和过渡 */
-  --ifm-navbar-height: var(--fade); /* 借这个变量让目录树、锚点定位都避开顶部渐隐区 */
+  --fade: 88px;                 /* 上下渐隐区高度 */
+  --ifm-navbar-height: var(--fade); /* 正文起点；导航栏自身高度用 --bar-h */
+  --clear-top: calc(var(--bar-h) + var(--fade)); /* 导航栏 + 下方渐隐区，目录跳转、吸顶目录都停在这条线以下 */
+}
+/* 点目录跳转后，标题停在渐隐区下方，不发灰 */
+html.docs-doc-page [class*='anchorTargetStickyNavbar'] { scroll-margin-top: var(--clear-top); }
+/* 投资之路左侧目录树：吸顶时第一项避开导航栏和渐隐区 */
+html.docs-doc-page .theme-doc-sidebar-container .menu {
+  padding-top: calc(var(--clear-top) - var(--ifm-navbar-height)) !important;
 }
 html.docs-doc-page .footer { display: none; }
 
@@ -590,8 +597,8 @@ html.article-nav--compact .article-bar {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: var(--fs-m);
-  line-height: var(--lh-m);
+  font-size: var(--fs-l); /* 与完整导航栏的站名同为 19px，两种栏切换时文字不跳 */
+  line-height: var(--lh-l);
   font-weight: 500;
   color: var(--text);
   cursor: default;
@@ -615,6 +622,14 @@ html.docs-doc-page body::after {
   z-index: 50;
 }
 html.docs-doc-page body::before { top: 0; background: linear-gradient(var(--paper), rgba(255, 255, 255, 0)); }
+/* 顶部渐隐区跟着导航栏走：导航栏显示时挂在它下沿，页面还在顶部时不显示（标题保持清晰），
+   滚动离开顶部后淡入，代替导航栏阴影；导航栏完全隐藏时回到视口顶端 */
+html.docs-doc-page body::before {
+  transform: translateY(var(--bar-h));
+  opacity: 0;
+}
+html.docs-doc-page.is-scrolled body::before { opacity: 1; }
+html.docs-doc-page.article-nav--hide:not(.article-nav--compact) body::before { transform: none; }
 html.docs-doc-page body::after { bottom: 0; background: linear-gradient(rgba(255, 255, 255, 0), var(--paper)); }
 
 /* 阅读进度条：导航栏隐藏时贴视口顶端，显示时挂在导航栏下沿，2px 主题红，前端一段淡出成透明（组件在 src/components/ReadingProgress.js） */

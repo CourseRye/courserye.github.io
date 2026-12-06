@@ -1,9 +1,10 @@
-/* 与主题自带的目录容器一致：吸顶、超高时内部滚动 */
+/* 与主题自带的目录容器一致：吸顶、超高时内部滚动
+   吸顶位置：第一条横线（在图钉的 28px 下方）正好落在导航栏 + 渐隐区下沿，不被渐隐区盖住 */
 .tableOfContents {
-  max-height: calc(100vh - (var(--ifm-navbar-height) + 32px));
+  max-height: calc(100vh - var(--clear-top, 160px) - 16px + 28px);
   overflow-y: auto;
   position: sticky;
-  top: calc(var(--ifm-navbar-height) + 16px);
+  top: calc(var(--clear-top, 160px) - 28px);
 }
 
 @media (max-width: 996px) {

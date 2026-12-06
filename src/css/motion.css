@@ -58,6 +58,7 @@ html.docs-doc-page .navbar,
     visibility var(--m-base);
 }
 .reading-progress { transition: transform var(--m-base) var(--m-ease); }
+html.docs-doc-page body::before { transition: transform var(--m-base) var(--m-ease), opacity var(--m-base) ease; }
 
 /* 页脚图标：变色并轻微上浮 */
 .footer-icon { transition: color var(--m-fast) ease, transform var(--m-fast) ease; }
